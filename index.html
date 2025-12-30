@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Jade and David's New Year 2026</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: black;
+      color: white;
+      font-family: 'Montserrat', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      overflow: hidden;
+      padding: 20px;
+    }
+
+    .screen {
+      display: none;
+      position: relative;
+      background: #111;
+      border: 3px solid #4a7c59;
+      border-radius: 15px;
+      padding: 30px;
+      max-width: 700px;
+      margin: 10px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.5);
+      z-index: 1;
+    }
+
+    .active {
+      display: block;
+    }
+
+    h1 {
+      color: #55b455;
+      font-size: 3em;
+      margin-bottom: 15px;
+    }
+
+    h2 {
+      color: white;
+      margin: 8px 0;
+    }
+
+    p {
+      color: white;
+      line-height: 1.5;
+      margin: 10px 0;
+    }
+
+    button {
+      margin-top: 25px;
+      padding: 18px 36px;
+      font-size: 20px;
+      border: 2px solid #4a7c59;
+      border-radius: 15px;
+      background: #4a7c59;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    button:hover {
+      background: #aacd6e;
+      transform: scale(1.1);
+    }
+
+    #screen3 button {
+      display: inline-block;
+      margin: 10px;
+    }
+
+    canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="effectsCanvas"></canvas>
+
+  <div id="screen1" class="screen active">
+    <h1>Is your name <b>David</b>?</h1>
+    <button onclick="goTo('screen2')">Yes..</button>
+  </div>
+
+  <div id="screen2" class="screen">
+    <h1>Press continue if you are <b>Jade's husband</b> David</h1>
+    <button onclick="goTo('screen3')">Continue</button>
+  </div>
+
+  <div id="screen3" class="screen">
+    <h1>Did you know Jade loves you very much?</h1>
+    <button onclick="goTo('ofcourse')">Ofcourse</button>
+    <button onclick="goTo('maybe')">maybe..?</button>
+  </div>
+
+  <div id="ofcourse" class="screen">
+    <h1>YAYY I DEFINITELY LOVE YOU!!</h1>
+    <button onclick="goTo('happynewyear')">YAY</button>
+  </div>
+
+  <div id="maybe" class="screen">
+    <h1>WHAT DO YOU MEAN MAYBE?</h1>
+    <p>GO BACK AND TRY AGAIN GRR</p>
+    <button onclick="goTo('screen4')">SORRY</button>
+  </div>
+
+  <div id="screen4" class="screen">
+    <h1>Did you know Jade loves you very much?</h1>
+    <button onclick="goTo('ofcourse')">YES SHE ABSOLUTELY DOES</button>
+  </div>
+
+  <div id="happynewyear" class="screen">
+    <h1>HAPPY NEW YEAR HUBBY!!!</h1>
+    <h2>I'M SO HAPPY TO START A NEW YEAR WITH YOU!!</h2>
+    <button onclick="goTo('screen5')">Next</button>
+  </div>
+
+  <div id="screen5" class="screen">
+    <h1>HI BABY!</h1>
+    <p>I JUST WANT TO LET YOU KNOW HOW GRATEFUL I AM TO BE WITH YOU. I'M SO GLAD THAT YOU'RE THE ONE I CAN END 2025 WITH, AND START A NEW YEAR WITH TOO. I DON'T KNOW HOW TO EXPRESS HOW MUCH I TRULY LOVE YOU, AND HOW MUCH I TRULY WISH FOR US TO STAY FOREVER TOGETHER, BUT I'LL NEVER HOLD BACK WHEN TELLING YOU.</p>
+    <p>I APPRECIATE YOU SO MUCH, AND I SERIOUSLY WANT TO CRY EVERYTIME YOU DO SOMETHING FOR ME EVEN IF IT'S SMALL, EVEN IF YOU DON'T NOTICE THAT YOU'VE DONE SOMETHING. I THOUGHT I STILL WOULDN'T BE HAPPY BY 2026 BUT NOW THAT I HAVE YOU IT DOESN'T SEEM LIKE A PROBLEM ANYMORE HEHE.</p>
+    <button onclick="goTo('screen6')">read more</button> 
+  </div>
+
+  <div id="screen6" class="screen">
+    <p>Hello, my crush, bestfriend, cute, handsome, charming, beautiful smile, beautiful voice partner in life, my husband, my idol, my everything in one mortal body, my one and only, the best husband in the world, the sweetest and most caring husband in the world, my love after hearing that you were scared that I'd leave you I kinda felt heart broken, I really hate seeing you sad my love. I know it sometimes happens na sad tayo, pero I'll be with you every new year and every day in between those years, and I'll make you believe that I won't leave you. I'm not perfect but I'm very confident that I want to stay with you forever. When you're scared I'll hug you tight and stay with you so you don't feel like you'll be alone. I love you so much, so so much that I want to trap you in my room so I can love you everyday. I also want to tell you how happy I feel everyday while spending time with you, I feel so happy everytime you sing for me yeah you're singing for me againa as I'm typing this... your voice is so precious, just like your smile. To be honest my love, your smile is more majestic, bright, and beautiful than any firework I will see every January 1st, and my resolution and wish for this year and every other year to come is to be able to make that beautiful smile of yours come out everyday. Thank you for doing so much for me, I don't even believe I deserve all this.. but I'm extremely happy to be here and I hope you're as happy as I am. Baby, if you feel alone, if you need someone I'll always be here for you, I support you, I love you, I cherish you so much so I hope you feel safe and loved during this new year with me.</p>
+  </div>
+
+<script>
+  function goTo(pageId) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById(pageId).classList.add('active');
+
+    resetEffects();
+
+    startHearts();
+
+    if (pageId === 'happynewyear' || pageId === 'screen5') {
+      startFireworks();
+    }
+
+    if (pageId === 'happynewyear') {
+      stopHearts();
+    }
+  }
+
+  const canvas = document.getElementById('effectsCanvas');
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  let particles = [];
+  let heartInterval = null;
+  let fireworkInterval = null;
+  let animId = null;
+
+  class Particle {
+    constructor(x, y, color, vx, vy, size, life, type) {
+      this.x = x;
+      this.y = y;
+      this.vx = vx;
+      this.vy = vy;
+      this.alpha = 1;
+      this.color = color;
+      this.size = size;
+      this.life = life;
+      this.type = type;
+    }
+    update() {
+      this.x += this.vx;
+      this.y += this.vy;
+      this.alpha -= 0.005;
+      this.life--;
+    }
+    draw() {
+      ctx.globalAlpha = this.alpha;
+      ctx.fillStyle = this.color;
+
+      if (this.type === 'heart') {
+        const s = this.size;
+        ctx.beginPath();
+        ctx.moveTo(this.x, this.y + s/4); // bottom tip
+        ctx.bezierCurveTo(this.x - s/2, this.y - s/2, this.x - s, this.y + s/3, this.x, this.y + s); // left top
+        ctx.bezierCurveTo(this.x + s, this.y + s/3, this.x + s/2, this.y - s/2, this.x, this.y + s/4); // right top
+        ctx.fill();
+      } else {
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+    }
+  }
+
+  function explodeFirework() {
+    const x = Math.random() * (canvas.width - 200) + 100;
+    const y = Math.random() * (canvas.height - 300) + 100;
+
+    for (let i = 0; i < 50; i++) {
+      const angle = Math.random() * Math.PI * 2;
+      const speed = Math.random() * 3 + 1;
+      const hue = Math.random() * 360;
+
+      particles.push(new Particle(
+        x, y,
+        `hsl(${hue},70%,60%)`,
+        Math.cos(angle) * speed,
+        Math.sin(angle) * speed,
+        Math.random() * 3 + 2,
+        200,
+        'firework'
+      ));
+    }
+  }
+
+  function createHeart() {
+    const x = Math.random() * canvas.width;
+    const y = canvas.height + 10;
+    const colors = ['#ff4d6d','#ffb3b3','#4a7c59'];
+    const color = colors[Math.floor(Math.random()*colors.length)];
+
+    particles.push(new Particle(
+      x, y,
+      color,
+      (Math.random() - 0.5),
+      -(Math.random() * 2 + 2.5),
+      Math.random() * 25 + 20,
+      800,
+      'heart'
+    ));
+  }
+
+  function animate() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    particles = particles.filter(p => p.alpha > 0 && p.life > 0);
+    particles.forEach(p => {
+      p.update();
+      p.draw();
+    });
+    animId = requestAnimationFrame(animate);
+  }
+
+  function startHearts() {
+    if (!heartInterval) {
+      heartInterval = setInterval(createHeart, 300);
+    }
+    startAnimation();
+  }
+
+  function stopHearts() {
+    clearInterval(heartInterval);
+    heartInterval = null;
+  }
+
+  function startFireworks() {
+    if (!fireworkInterval) {
+      fireworkInterval = setInterval(explodeFirework, 500);
+    }
+    startAnimation();
+  }
+
+  function stopFireworks() {
+    clearInterval(fireworkInterval);
+    fireworkInterval = null;
+  }
+
+  function startAnimation() {
+    if (!animId) animate();
+  }
+
+  function resetEffects() {
+    stopHearts();
+    stopFireworks();
+  }
+
+  window.addEventListener('resize', () => {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  });
+
+  startHearts();
+</script>
+
+</body>
+</html>
